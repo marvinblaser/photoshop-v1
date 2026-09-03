@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Annotations</title>
+<title>Éditeur d'annotations</title>
 <style>
   :root{
     --bg-app:#eef0f3;
@@ -248,7 +248,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
-    <span class="brand"><span class="dot"></span>Annotations</span>
+    <span class="brand"><span class="dot"></span>Éditeur d'annotations</span>
     <div class="tool-group">
       <button id="btnImport">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -700,10 +700,13 @@
     const off = document.createElement('canvas');
     off.width = canvas.width;
     off.height = canvas.height;
-    drawBase(off.getContext('2d'), off.width, off.height);
+    const offCtx = off.getContext('2d');
+    offCtx.fillStyle = '#ffffff';
+    offCtx.fillRect(0, 0, off.width, off.height);
+    drawBase(offCtx, off.width, off.height);
     const link = document.createElement('a');
-    link.download = 'image-annotee.png';
-    link.href = off.toDataURL('image/png');
+    link.download = 'image-annotee.jpg';
+    link.href = off.toDataURL('image/jpeg', 0.92);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
